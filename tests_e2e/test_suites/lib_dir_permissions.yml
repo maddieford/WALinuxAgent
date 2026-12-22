@@ -1,0 +1,14 @@
+#
+# Verifies that unprivileged users cannot read private key material in the Agent's lib directory.
+#
+# KeyvaultCertificates runs first so that certificates (and their *.prv files) are downloaded after the Agent has started,
+# which is when the Agent writes *.prv files with mode 0644. It requires exclusive use of the VM (see keyvault_certificates.yml).
+#
+name: "LibDirPermissions"
+tests:
+  - "keyvault_certificates/keyvault_certificates.py"
+  - "lib_dir_permissions/lib_dir_permissions.py"
+images:
+  - "endorsed"
+  - "endorsed-arm64"
+owns_vm: true
