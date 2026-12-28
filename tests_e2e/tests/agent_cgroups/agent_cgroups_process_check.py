@@ -61,15 +61,14 @@ class AgentCgroupsProcessCheck(AgentVmTest):
             "'echo $$ > /var/lib/waagent/tmp/dummy_proc.pid; exec sleep 100000' "
             "</dev/null >/dev/null 2>&1 &"
         )
-        cse = VirtualMachineExtensionClient(self._context.vm, VmExtensionIds.CustomScript)
-        log.info("Installing %s", cse)
         distro = self._ssh_client.run_command("get_distro.py").rstrip()
+        cse = VirtualMachineExtensionClient(self._context.vm, VmExtensionIds.CustomScript, distro=distro)
+        log.info("Installing %s", cse)
         cse.enable(
             settings={},
             protected_settings={
                 'commandToExecute': command
-            },
-            auto_upgrade_minor_version=not VmExtensionIds.CustomScript.requires_version_pin(distro)
+            }
         )
         cse.assert_instance_view()
 

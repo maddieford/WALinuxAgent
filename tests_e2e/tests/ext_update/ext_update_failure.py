@@ -44,7 +44,8 @@ class ExtensionUpdateFailureTest(AgentVmTest):
             raise TestSkipped(f"{custom_script} is pinned to version {custom_script.version} on {distro}, so the update to version 2.1 cannot be tested")
         custom_script_2_0 = VirtualMachineExtensionClient(
             self._context.vm,
-            custom_script)
+            custom_script,
+            distro=distro)
         extensions_to_cleanup = {
             custom_script: custom_script_2_0
         }
@@ -70,7 +71,8 @@ class ExtensionUpdateFailureTest(AgentVmTest):
 
             custom_script_2_1 = VirtualMachineExtensionClient(
                 self._context.vm,
-                VmExtensionIdentifier(VmExtensionIds.CustomScript.publisher, VmExtensionIds.CustomScript.type, "2.1"))
+                VmExtensionIdentifier(VmExtensionIds.CustomScript.publisher, VmExtensionIds.CustomScript.type, "2.1"),
+                distro=distro)
 
             log.info("Updating %s", custom_script_2_0)
 

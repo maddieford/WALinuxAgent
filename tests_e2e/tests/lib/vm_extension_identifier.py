@@ -50,6 +50,12 @@ class VmExtensionIdentifier(object):
         "Microsoft.Azure.Extensions.CustomScript": ["centos_75", "centos_79", "redhat_79", "ubuntu_1604"]
     }
 
+    def has_version_pinned_distros(self) -> bool:
+        """
+        Returns true if the extension must be pinned to a specific version on some distros
+        """
+        return (self.publisher + "." + self.type) in VmExtensionIdentifier.version_pinned_distros
+
     def requires_version_pin(self, system_info: str) -> bool:
         """
         Returns true if the extension must be pinned to the version in this identifier (i.e. auto_upgrade_minor_version=False)
