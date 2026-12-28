@@ -155,7 +155,7 @@ class ExtPolicy(AgentVmTest):
         try:
             log.info("*** Begin test setup")
 
-            distro = self._ssh_client.run_command("get_distro.py").rstrip()
+            distro = self._ssh_client.get_distro()
 
             # Prepare no-config, single-config, and multi-config extension to test. Extensions with settings and extensions
             # without settings have different status reporting logic, so we should test all cases.

@@ -135,7 +135,7 @@ class RecoverNetworkInterface(AgentVmTest):
         """
         log.info("")
         log.info("Using CSE to bring the primary network interface down and call the OSUtil to bring the interface back up. Command to execute: {0}".format(script))
-        distro = self._ssh_client.run_command("get_distro.py").rstrip()
+        distro = self._ssh_client.get_distro()
         custom_script = VirtualMachineExtensionClient(self._context.vm, VmExtensionIds.CustomScript, distro=distro)
         try:
             custom_script.enable(protected_settings={'commandToExecute': script}, settings={})

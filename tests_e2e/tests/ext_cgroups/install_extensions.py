@@ -90,7 +90,7 @@ class InstallExtensions:
             "'echo $$ > /var/lib/waagent/tmp/dummy_proc.pid; exec sleep 100000' "
             "</dev/null >/dev/null 2>&1 &"
         )
-        distro = self._ssh_client.run_command("get_distro.py").rstrip()
+        distro = self._ssh_client.get_distro()
         custom_script_2_0 = VirtualMachineExtensionClient(
             self._context.vm,
             VmExtensionIds.CustomScript,

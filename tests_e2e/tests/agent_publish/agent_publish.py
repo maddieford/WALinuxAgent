@@ -159,7 +159,7 @@ class AgentPublishTest(AgentVmTest):
         log.info('Successfully checked the agent update')
 
     def _check_cse(self) -> None:
-        distro = self._ssh_client.run_command("get_distro.py").rstrip()
+        distro = self._ssh_client.get_distro()
         if VmExtensionIds.CustomScript.requires_version_pin(distro):
             custom_script_id = VmExtensionIds.CustomScript
         else:

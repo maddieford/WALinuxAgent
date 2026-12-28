@@ -39,7 +39,7 @@ class ExtensionUpdateFailureTest(AgentVmTest):
 
     def run(self):
         custom_script = VmExtensionIds.CustomScript
-        distro = self._ssh_client.run_command("get_distro.py").rstrip()
+        distro = self._ssh_client.get_distro()
         if custom_script.requires_version_pin(distro):
             raise TestSkipped(f"{custom_script} is pinned to version {custom_script.version} on {distro}, so the update to version 2.1 cannot be tested")
         custom_script_2_0 = VirtualMachineExtensionClient(
