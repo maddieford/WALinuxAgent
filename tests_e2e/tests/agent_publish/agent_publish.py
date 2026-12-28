@@ -160,7 +160,7 @@ class AgentPublishTest(AgentVmTest):
 
     def _check_cse(self) -> None:
         distro = self._ssh_client.get_distro()
-        if VmExtensionIds.CustomScript.requires_version_pin(distro):
+        if VmExtensionIds.CustomScript.requires_version_pin(distro):    # Some distros require CustomScript to be pinned to 2.0
             custom_script_id = VmExtensionIds.CustomScript
         else:
             custom_script_id = VmExtensionIdentifier(VmExtensionIds.CustomScript.publisher, VmExtensionIds.CustomScript.type, "2.1")
